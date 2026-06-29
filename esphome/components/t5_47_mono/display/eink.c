@@ -5,6 +5,11 @@
 #include "eink.h"
 
 #include "epd_driver.h"
+#include "ed047tc1.h"
+
+static inline void write_row(uint32_t output_time_dus) {
+  epd_output_row(output_time_dus);
+}
 
 #define EPD_WIDTH 960
 #define EPD_LINE_BYTES EPD_WIDTH / 4

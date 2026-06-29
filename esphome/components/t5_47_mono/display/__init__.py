@@ -27,6 +27,7 @@ CONFIG_SCHEMA = cv.All(
         }
     ).extend(cv.polling_component_schema("60s")),
     cv.has_at_most_one_key(CONF_PAGES, CONF_LAMBDA),
+    cv.only_with_arduino,
 )
 
 
@@ -47,5 +48,10 @@ async def to_code(config):
         )
         cg.add(var.set_writer(lambda_))
 
+    import os
+    curr_dir = os.path.dirname(__file__)
     cg.add_build_flag("-DBOARD_HAS_PSRAM")
-    cg.add_library("Wire", version="2.0.0")  # required by LilyGoEPD47
+    cg.add_build_flag(f"-I{curr_dir}")
+    cg.add_build_flag("-include compat.h")
+    cg.add_library("Wire", None)  # required by LilyGoEPD47
+    cg.add_library("LilyGoEPD47", None)
